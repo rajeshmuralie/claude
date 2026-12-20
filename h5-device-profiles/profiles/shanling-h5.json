@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "id": "shanling-h5",
+  "version": 1,
+  "name": "Shanling H5",
+  "brand": "Shanling",
+  "notes": "Opcodes and ranges read from H5 firmware V1.4 and confirmed on a real unit over SyncLink (Classic RFCOMM, Dec 2026).",
+  "driver": "synclink",
+  "match": {
+    "model": [
+      "Shanling H5"
+    ],
+    "ble": [
+      "Shanling H5",
+      "SHANLING H5"
+    ],
+    "usb": [],
+    "usbName": [
+      "Shanling H5"
+    ]
+  },
+  "features": {
+    "volume": true,
+    "playback": true,
+    "library": true,
+    "battery": "icon-0-5"
+  },
+  "controls": [
+    {
+      "key": "gain",
+      "label": "Gain",
+      "set": "0x600",
+      "get": "0x602",
+      "resp": [
+        "0x603",
+        "0x604"
+      ],
+      "type": "choice",
+      "options": [
+        "Low",
+        "Medium",
+        "High"
+      ]
+    },
+    {
+      "key": "filter",
+      "label": "Digital filter",
+      "set": "0x605",
+      "get": "0x607",
+      "resp": [
+        "0x608",
+        "0x609"
+      ],
+      "type": "choice",
+      "options": [
+        "Sharp roll-off",
+        "Slow roll-off",
+        "Short delay sharp roll-off",
+        "Short delay slow roll-off",
+        "Super slow roll-off",
+        "Low dispersion short delay"
+      ]
+    },
+    {
+      "key": "balance",
+      "label": "Balance",
+      "set": "0x60a",
+      "get": "0x60c",
+      "resp": [
+        "0x60d",
+        "0x60e"
+      ],
+      "type": "range",
+      "min": -12,
+      "max": 12
+    },
+    {
+      "key": "usb_mode",
+      "label": "USB mode",
+      "set": "0x63a",
+      "get": "0x63c",
+      "resp": [
+        "0x63d",
+        "0x63e"
+      ],
+      "type": "choice",
+      "options": [
+        "UAC 1.0 (consoles, older devices)",
+        "UAC 2.0 (hi-res)"
+      ]
+    },
+    {
+      "key": "brightness",
+      "label": "Brightness",
+      "set": "0x63f",
+      "get": "0x641",
+      "resp": [
+        "0x642",
+        "0x643"
+      ],
+      "type": "range",
+      "min": 0,
+      "max": 10
+    },
+    {
+      "key": "rotate",
+      "label": "Screen orientation",
+      "set": "0x644",
+      "get": "0x646",
+      "resp": [
+        "0x647",
+        "0x648"
+      ],
+      "type": "choice",
+      "options": [
+        "Normal",
+        "Rotated 180°"
+      ]
+    },
+    {
+      "key": "auto_off",
+      "label": "Auto power off",
+      "set": "0x649",
+      "get": "0x64b",
+      "resp": [
+        "0x64c",
+        "0x64d"
+      ],
+      "type": "choice",
+      "options": [
+        "Off",
+        "15 minutes",
+        "30 minutes",
+        "1 hour",
+        "2 hours"
+      ]
+    },
+    {
+      "key": "screen_off",
+      "label": "Screen off",
+      "set": "0x651",
+      "get": "0x653",
+      "resp": [
+        "0x654",
+        "0x655"
+      ],
+      "type": "choice",
+      "options": [
+        "Always on",
+        "10 seconds",
+        "20 seconds",
+        "30 seconds",
+        "60 seconds"
+      ]
+    },
+    {
+      "key": "lock_keys",
+      "label": "Lock keys",
+      "set": "0x656",
+      "get": "0x658",
+      "resp": [
+        "0x659",
+        "0x65a"
+      ],
+      "type": "toggle"
+    },
+    {
+      "key": "dual_dac",
+      "label": "DAC mode",
+      "set": "0x670",
+      "get": "0x672",
+      "resp": [
+        "0x673",
+        "0x674"
+      ],
+      "type": "choice",
+      "options": [
+        "Single DAC",
+        "Dual DAC (both AK4493S)"
+      ]
+    }
+  ],
+  "welcome": {
+    "title": "Shanling H5",
+    "subtitle": "Desktop DAC · Amp · Player",
+    "accent": "#C8102E",
+    "glow": "#FF4A3D",
+    "duration": 2400,
+    "assets": {}
+  }
+}

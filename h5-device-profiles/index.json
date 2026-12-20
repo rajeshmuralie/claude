@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "updated": "2026-12-20T08:47:31.581Z",
+  "profiles": [
+    {
+      "id": "shanling-h5",
+      "version": 1,
+      "name": "Shanling H5",
+      "driver": "synclink",
+      "file": "profiles/shanling-h5.json",
+      "match": {
+        "model": [
+          "Shanling H5"
+        ],
+        "ble": [
+          "Shanling H5",
+          "SHANLING H5"
+        ],
+        "usb": [],
+        "usbName": [
+          "Shanling H5"
+        ]
+      },
+      "sha256": "3ea4654f38a46d32702f8deceb2d72cd827cc5e6ed6c2503688765070a85f05b"
+    },
+    {
+      "id": "synclink-generic",
+      "version": 1,
+      "name": "Shanling SyncLink device",
+      "driver": "synclink",
+      "file": "profiles/synclink-generic.json",
+      "match": {
+        "model": [],
+        "ble": [],
+        "usb": [],
+        "usbName": []
+      },
+      "sha256": "5d0d64d5b1e37f5e2f3ed1faa9d87786d805dd0940cf95e4c3cd84b1d8064108"
+    },
+    {
+      "id": "usb-audio-generic",
+      "version": 1,
+      "name": "USB audio DAC",
+      "driver": "uac",
+      "file": "profiles/usb-audio-generic.json",
+      "match": {
+        "model": [],
+        "ble": [],
+        "usb": [],
+        "usbName": []
+      },
+      "sha256": "01e2ca74f96b3fc05ae2e3fad3eb222d173ffd37c3a708cc69b1cdbc09fb813a"
+    }
+  ]
+}

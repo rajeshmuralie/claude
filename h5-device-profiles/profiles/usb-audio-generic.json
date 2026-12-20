@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "usb-audio-generic",
+  "version": 1,
+  "name": "USB audio DAC",
+  "brand": "",
+  "notes": "Any USB Audio Class 1.0/2.0 DAC: output format, plus volume and mute when the DAC exposes a UAC feature unit. Vendor settings need that vendor's own protocol.",
+  "driver": "uac",
+  "match": {
+    "model": [],
+    "ble": [],
+    "usb": [],
+    "usbName": []
+  },
+  "features": {
+    "volume": "uac",
+    "playback": false,
+    "library": false,
+    "battery": "none"
+  },
+  "controls": [],
+  "welcome": {
+    "title": "USB DAC",
+    "subtitle": "USB audio connected",
+    "accent": "#8A8F98",
+    "glow": "#C9CDD3",
+    "duration": 1500,
+    "assets": {}
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "synclink-generic",
+  "version": 1,
+  "name": "Shanling SyncLink device",
+  "brand": "Shanling",
+  "notes": "Fallback for a Shanling player that answers the SyncLink login but has no profile yet. Only the parts of SyncLink that are common to Shanling players (volume, playback, library) are enabled; settings opcodes differ per model and stay off until that model is mapped.",
+  "driver": "synclink",
+  "match": {
+    "model": [],
+    "ble": [],
+    "usb": [],
+    "usbName": []
+  },
+  "features": {
+    "volume": true,
+    "playback": true,
+    "library": true,
+    "battery": "none"
+  },
+  "controls": [],
+  "welcome": {
+    "title": "Shanling",
+    "subtitle": "SyncLink connected",
+    "accent": "#C8102E",
+    "glow": "#FF4A3D",
+    "duration": 1800,
+    "assets": {}
+  }
+}

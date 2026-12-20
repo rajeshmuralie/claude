@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated": "2026-12-20T08:47:31.581Z",
+  "updated": "2026-12-20T09:06:59.789Z",
   "profiles": [
     {
       "id": "shanling-h5",
-      "version": 1,
+      "version": 2,
       "name": "Shanling H5",
       "driver": "synclink",
       "file": "profiles/shanling-h5.json",
@@ -21,7 +21,7 @@
           "Shanling H5"
         ]
       },
-      "sha256": "3ea4654f38a46d32702f8deceb2d72cd827cc5e6ed6c2503688765070a85f05b"
+      "sha256": "10fd8b74d225d887d37345c5cc9e9a9bc085c7c9187bc7b474691855a04d1027"
     },
     {
       "id": "synclink-generic",

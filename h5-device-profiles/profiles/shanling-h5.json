@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "shanling-h5",
-  "version": 1,
+  "version": 2,
   "name": "Shanling H5",
   "brand": "Shanling",
   "notes": "Opcodes and ranges read from H5 firmware V1.4 and confirmed on a real unit over SyncLink (Classic RFCOMM, Dec 2026).",
@@ -182,7 +182,7 @@
   ],
   "welcome": {
     "title": "Shanling H5",
-    "subtitle": "Desktop DAC · Amp · Player",
+    "subtitle": "Portable DAC · Amp · Player",
     "accent": "#C8102E",
     "glow": "#FF4A3D",
     "duration": 2400,

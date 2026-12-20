@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "shanling-h5",
-  "version": 2,
+  "version": 3,
   "name": "Shanling H5",
   "brand": "Shanling",
   "notes": "Opcodes and ranges read from H5 firmware V1.4 and confirmed on a real unit over SyncLink (Classic RFCOMM, Dec 2026).",
@@ -187,5 +187,202 @@
     "glow": "#FF4A3D",
     "duration": 2400,
     "assets": {}
-  }
+  },
+  "ports": [
+    {
+      "id": "knob1",
+      "side": "front",
+      "shape": "knob",
+      "x": 9,
+      "label": "Knobs",
+      "dir": "ctl",
+      "what": "One knob sets the volume, the other opens the H5's menu."
+    },
+    {
+      "id": "po35",
+      "side": "front",
+      "shape": "jack35",
+      "x": 40,
+      "label": "3.5 mm headphones",
+      "dir": "out",
+      "what": "The smaller headphone jack, single-ended. For IEMs and headphones with a 3.5 mm plug. Up to 227 mW at 32 Ω."
+    },
+    {
+      "id": "po44",
+      "side": "front",
+      "shape": "jack44",
+      "x": 60,
+      "label": "4.4 mm balanced",
+      "dir": "out",
+      "what": "The larger headphone jack, balanced. For headphones with a 4.4 mm Pentaconn plug. Most power: up to 840 mW at 32 Ω."
+    },
+    {
+      "id": "knob2",
+      "side": "front",
+      "shape": "knob",
+      "x": 91,
+      "label": "Knobs",
+      "dir": "ctl",
+      "what": ""
+    },
+    {
+      "id": "rca",
+      "side": "back",
+      "shape": "rca",
+      "x": 24,
+      "label": "Line out (RCA)",
+      "dir": "out",
+      "what": "Analog out to powered speakers, an amplifier or a recorder. Red is right, white is left."
+    },
+    {
+      "id": "din",
+      "side": "back",
+      "shape": "jack35",
+      "x": 46,
+      "label": "Digital in",
+      "dir": "in",
+      "what": "Coaxial or optical (mini-Toslink) from a CD transport, TV or console. For coaxial, use the 3.5 mm to RCA adapter."
+    },
+    {
+      "id": "usb",
+      "side": "back",
+      "shape": "usbc",
+      "x": 63,
+      "label": "USB / DAC",
+      "dir": "in",
+      "what": "Data port. Plug your phone or PC in here to use the H5 as a USB DAC, then choose USB as the input on the H5."
+    },
+    {
+      "id": "chg",
+      "side": "back",
+      "shape": "usbc",
+      "x": 80,
+      "label": "Charge",
+      "dir": "power",
+      "what": "Power only (QC 3.0). Charges the battery. No music goes through this port."
+    },
+    {
+      "id": "sd",
+      "side": "back",
+      "shape": "sd",
+      "x": 80,
+      "label": "microSD",
+      "dir": "storage",
+      "what": "Music for the H5's own player. Cards up to 2 TB."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "usb",
+      "label": "USB",
+      "what": "Phone or PC on the USB / DAC port. Up to 32-bit / 768 kHz and DSD512."
+    },
+    {
+      "id": "bt",
+      "label": "Bluetooth",
+      "what": "Bluetooth 5.0 receiver, no cable. Codec is chosen by the phone."
+    },
+    {
+      "id": "din",
+      "label": "Coaxial / optical",
+      "what": "The Digital in jack on the back."
+    },
+    {
+      "id": "sd",
+      "label": "microSD player",
+      "what": "The H5 plays the card itself. Up to 32-bit / 384 kHz and DSD256."
+    }
+  ],
+  "leds": {
+    "rate": [
+      {
+        "color": "#2D8CFF",
+        "label": "44.1 / 48 kHz",
+        "rates": [
+          44100,
+          48000
+        ]
+      },
+      {
+        "color": "#FFD21A",
+        "label": "88.2 / 96 / 176.4 / 192 kHz",
+        "rates": [
+          88200,
+          96000,
+          176400,
+          192000
+        ]
+      },
+      {
+        "color": "#9B4DFF",
+        "label": "352.8 / 384 / 705.6 / 768 kHz",
+        "rates": [
+          352800,
+          384000,
+          705600,
+          768000
+        ]
+      },
+      {
+        "color": "#22C55E",
+        "label": "DSD64 to DSD512",
+        "rates": []
+      }
+    ],
+    "mqa": [
+      {
+        "color": "#2D8CFF",
+        "label": "MQA Studio",
+        "rates": []
+      },
+      {
+        "color": "#22C55E",
+        "label": "MQA",
+        "rates": []
+      },
+      {
+        "color": "#C04DFF",
+        "label": "MQA rendering",
+        "rates": []
+      }
+    ],
+    "charge": [
+      {
+        "color": "#E5322D",
+        "label": "Charging",
+        "rates": []
+      },
+      {
+        "color": "#3A3A3A",
+        "label": "Off: fully charged",
+        "rates": []
+      }
+    ]
+  },
+  "chain": [
+    {
+      "id": "rx",
+      "label": "USB receiver",
+      "part": "XMOS XU316",
+      "note": "Asynchronous USB: the H5 runs on its own clock and takes the stream at the rate it arrives. MQA is unfolded here."
+    },
+    {
+      "id": "dac",
+      "label": "DAC",
+      "part": "2 × AKM AK4493SEQ",
+      "note": "Turns the digital stream into analog. Your digital filter choice acts here. Single or dual DAC sets how many chips run."
+    },
+    {
+      "id": "amp",
+      "label": "Amplifier",
+      "part": "Gain Low / Medium / High",
+      "note": "Raises the analog signal for your headphones. Balance and volume are applied in the H5."
+    },
+    {
+      "id": "out",
+      "label": "Output",
+      "part": "3.5 mm · 4.4 mm · RCA",
+      "note": "Analog from here on: a voltage, not a bitrate."
+    }
+  ]
 }
